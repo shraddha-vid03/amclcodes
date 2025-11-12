@@ -1,0 +1,64 @@
+LED Blinking
+Write code inside while(1) loop
+Next to USER CODE BEGIN 3
+
+while(1)
+{
+HAL_GPIO_WritePin(GPIOA,GPIO_PIN_5,GPIO_PIN_SET);
+HAL_Delay(500);
+
+HAL_GPIO_WritePin(GPIOA,GPIO_PIN_5,GPIO_PIN_RESET);
+HAL_Delay(500);
+}
+
+
+UART TRANSMISSION
+Write 2 codes 
+1st Above int main (void)
+That is 
+
+uint8_t tx1[] = "Hello\r\n";
+
+Then 2nd in while(1) loop
+Next to USER CODE BEGIN 3
+That is
+
+HAL_UART_Transmit(&huart2,tx1,sizeof(tx1),1000);
+HAL_Delay(1000); 
+
+
+UART RECEPTION
+ Paste code inside while() loop
+Code :
+
+uint8_t ch=0;
+
+if(HAL_UART_Receive(&huart2,&ch,sizeof(ch),100)==0)
+{
+HAL_UART_Transmit(&huart2,&ch,sizeof(ch),1000);
+}
+
+
+UART INTERRUPT
+
+Paste the 1st code after MX USER CODE BEGIN 2
+That is
+
+HAL_TIM_Base_Start_IT(&htim6);
+
+Then Paste 2nd code after main function completion of while loop
+That is
+
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+if (htim->Instance == TIM6)
+{
+char msg[] = "Hello from Timer Interrupt\r\n";
+HAL_UART_Transmit(&huart2,(uint8_t*)msg, strlen(msg),HAL_MAX_DELAY);
+}
+}
+
+AND 3rd code is that Paste 1st line of 2nd code after voids
+That is
+
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim);
